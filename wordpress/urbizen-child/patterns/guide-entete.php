@@ -5,7 +5,7 @@
  * Categories: header
  * Inserter: no
  *
- * Fil d'ariane, catégorie, date, titre et visuel d'un article.
+ * Fil d'ariane, catégorie, date, titre et visuel d'un guide, Article ou Page.
  *
  * AUCUN LIEN VERS UNE ARCHIVE D'AUTEUR
  *

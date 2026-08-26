@@ -111,14 +111,15 @@ function bloc_nav( $html ) {
  * les yeux de quelqu'un, parce qu'un gabarit qui n'appelle pas `header-urbizen`
  * sert le menu du thème parent. 12 pages + les 3 gabarits de guides ajoutés le
  * 14 août 2026 (home, single, archive) + `page-projet-seo`, ajouté le 16 août
- * 2026 pour les neuf pages du cocon SEO.
+ * 2026 pour les neuf pages du cocon SEO, puis `page-guide` pour les guides
+ * gérés comme Pages sans changer leur rendu.
  *
  * Un seul gabarit pour ces neuf pages, et non neuf : le contenu vit dans
  * l'éditeur, sourcé depuis `content/pages/`. C'est ce qui fait qu'une dixième
  * page projet ne fera pas remonter ce compteur.
  */
 $gabarits = glob( $theme . '/templates/*.html' );
-check( 'Les 16 gabarits sont trouvés', 16 === count( $gabarits ), count( $gabarits ) . ' trouvé(s)' );
+check( 'Les 17 gabarits sont trouvés', 17 === count( $gabarits ), count( $gabarits ) . ' trouvé(s)' );
 
 $hors = array();
 foreach ( $gabarits as $g ) {

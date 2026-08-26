@@ -237,6 +237,15 @@ if ( '' !== $publisher ) {
 		'publisher=' . count( $slugs_publisher ) . ' / attendus=20' );
 	lot2_check( 'Publisher : mode simulation présent', str_contains( $publisher, "in_array( 'simulation'" ) );
 	lot2_check( 'Publisher : publication idempotente par slug', str_contains( $publisher, 'get_page_by_path' ) );
+	lot2_check( 'Publisher : migration en Page enfant de Guides',
+		str_contains( $publisher, "'post_type'    => 'page'" )
+		&& str_contains( $publisher, "'post_parent'  => \$id_index" )
+		&& str_contains( $publisher, "'_wp_page_template', 'page-guide'" ) );
+	lot2_check( 'Publisher : URL /guides/ contrôlée après migration',
+		str_contains( $publisher, "home_url( '/guides/' . \$slug . '/' )" )
+		&& str_contains( $publisher, 'URL inattendue après migration' ) );
+	lot2_check( 'Publisher : collision Page/Article bloquante',
+		str_contains( $publisher, 'une Page et un Article distincts existent déjà' ) );
 	lot2_check( 'Publisher : métadonnées AIOSEO prévues', str_contains( $publisher, "aioseo_posts" ) && str_contains( $publisher, "keyphrases" ) );
 	lot2_check(
 		'Publisher : réutilise les médias SEO déjà importés',

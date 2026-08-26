@@ -7,7 +7,9 @@
  *
  * Le script est volontairement séparé de `publier-pages-seo.php` : une mise
  * en ligne du lot 2 ne doit pas republier les 9 pages projets et les 12 guides
- * du premier cocon. La source de vérité reste `content/guides/<slug>.html`.
+ * du premier cocon. Les vingt guides sont des Pages enfants de « Guides » :
+ * leur type éditorial change, mais leurs URL `/guides/<slug>/` restent stables.
+ * La source de vérité reste `content/guides/<slug>.html`.
  *
  * Garde-fous :
  * - idempotence par slug, tous statuts confondus ;
@@ -27,6 +29,17 @@ $source     = getenv( 'URBIZEN_CONTENU' ) ?: dirname( __DIR__ ) . '/content/guid
 
 if ( ! is_dir( $source ) ) {
 	WP_CLI::error( "Répertoire de contenu introuvable : $source" );
+}
+
+$id_index = (int) get_option( 'page_for_posts' );
+$index    = $id_index ? get_post( $id_index ) : null;
+
+if ( ! $index || 'page' !== $index->post_type || 'publish' !== $index->post_status || 'guides' !== $index->post_name ) {
+	WP_CLI::error( 'La page publiée « Guides » doit être affectée à page_for_posts avant toute migration.' );
+}
+
+if ( untrailingslashit( get_permalink( $id_index ) ) !== untrailingslashit( home_url( '/guides/' ) ) ) {
+	WP_CLI::error( 'La page d’index ne répond pas sur /guides/ — migration interrompue pour préserver les URL.' );
 }
 
 $guides = array(
@@ -274,11 +287,19 @@ foreach ( $guides as $g ) {
 		WP_CLI::error( "Catégorie absente : {$g['categorie']} (guide $slug)" );
 	}
 
-	$existant = get_page_by_path( $slug, OBJECT, 'post' );
+	$page     = get_page_by_path( 'guides/' . $slug, OBJECT, 'page' );
+	$article  = get_page_by_path( $slug, OBJECT, 'post' );
+
+	if ( $page && $article && (int) $page->ID !== (int) $article->ID ) {
+		WP_CLI::error( "Collision sur $slug : une Page et un Article distincts existent déjà." );
+	}
+
+	$existant = $page ?: $article;
 	$id       = $existant ? (int) $existant->ID : 0;
 
 	if ( $simulation ) {
-		$resume[] = sprintf( '%-52s %-22s %s', $slug, $g['categorie'], $id ? "mise à jour (ID $id)" : 'création' );
+		$action   = $article ? "conversion Article → Page (ID $id)" : ( $page ? "mise à jour Page (ID $id)" : 'création Page' );
+		$resume[] = sprintf( '%-52s %-22s %s', $slug, $g['categorie'], $action );
 		continue;
 	}
 
@@ -288,7 +309,8 @@ foreach ( $guides as $g ) {
 		'post_content' => $corps,
 		'post_excerpt' => $g['extrait'],
 		'post_status'  => 'publish',
-		'post_type'    => 'post',
+		'post_type'    => 'page',
+		'post_parent'  => $id_index,
 		'post_author'  => $existant ? $existant->post_author : 1,
 	);
 
@@ -304,7 +326,13 @@ foreach ( $guides as $g ) {
 	}
 
 	$id = (int) $r;
+	update_post_meta( $id, '_wp_page_template', 'page-guide' );
 	wp_set_post_categories( $id, array( (int) $terme->term_id ), false );
+
+	$url_attendue = home_url( '/guides/' . $slug . '/' );
+	if ( untrailingslashit( get_permalink( $id ) ) !== untrailingslashit( $url_attendue ) ) {
+		WP_CLI::error( "URL inattendue après migration de $slug : " . get_permalink( $id ) );
+	}
 
 	/*
 	 * Vignettes : seulement les visuels explicitement réutilisables du kit
@@ -485,5 +513,5 @@ foreach ( $resume as $ligne ) {
 WP_CLI::log( str_repeat( '─', 112 ) . "\n" );
 
 if ( ! $simulation ) {
-	WP_CLI::success( count( $guides ) . ' guide(s) lot 2 traité(s). Purger le cache puis contrôler les 20 URL.' );
+	WP_CLI::success( count( $guides ) . ' guide(s) lot 2 migré(s) en Pages sans changement d’URL. Purger le cache puis contrôler les 20 URL.' );
 }

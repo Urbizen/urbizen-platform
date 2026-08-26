@@ -148,6 +148,13 @@
 			"postTypes": [
 				"page"
 			]
+		},
+		{
+			"name": "page-guide",
+			"title": "Guide Urbizen",
+			"postTypes": [
+				"page"
+			]
 		}
 	],
 	"templateParts": [

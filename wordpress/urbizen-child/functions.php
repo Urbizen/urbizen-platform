@@ -214,6 +214,7 @@ const URBIZEN_CHILD_TEMPLATES_PAGES = array(
 	'page-mentions-legales',
 	'page-cgv',
 	'page-confidentialite',
+	'page-guide',
 	/*
 	 * Gabarit UNIQUE des neuf pages projets du cocon « déclaration préalable ».
 	 * Un seul nom ici, pas neuf : le contenu vit dans l'éditeur, sourcé depuis
@@ -227,6 +228,11 @@ const URBIZEN_CHILD_TEMPLATES_PAGES = array(
  * Identifiant du gabarit des pages projets.
  */
 const URBIZEN_CHILD_TEMPLATE_PROJET = 'page-projet-seo';
+
+/**
+ * Identifiant du gabarit commun aux guides gérés comme Pages WordPress.
+ */
+const URBIZEN_CHILD_TEMPLATE_GUIDE = 'page-guide';
 
 /**
  * Identifiant du gabarit de la page Tarifs.
@@ -848,10 +854,11 @@ function urbizen_child_configuration_formulaire() {
 /**
  * La page affichée est-elle un guide, l'index des guides ou une de leurs archives ?
  *
- * Ces trois contextes ne sont PAS des pages : `get_page_template_slug()` n'y
- * renvoie rien, et le test des gabarits internes les rejetait donc tous les
- * trois. Résultat mesuré avant correction : ni polices, ni charte, ni feuille
- * — les guides seraient sortis avec l'apparence du thème parent.
+ * Historiquement, l'index, les Articles et les archives n'étaient PAS des
+ * pages : `get_page_template_slug()` n'y renvoyait rien. Les lots 2 et 3 sont
+ * désormais de vraies Pages, reconnues par leur gabarit `page-guide`. Les deux
+ * formes doivent recevoir exactement les mêmes polices, la même charte et la
+ * même feuille pendant la transition.
  *
  * `is_home()` désigne la liste des articles, quelle que soit la page assignée à
  * `page_for_posts` ; il vaut vrai avant même que cette page existe. Les
@@ -868,7 +875,17 @@ function urbizen_child_est_page_guides() {
 		return false;
 	}
 
-	return is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_date();
+	if ( is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_date() ) {
+		return true;
+	}
+
+	if ( ! is_singular( 'page' ) ) {
+		return false;
+	}
+
+	$id = get_queried_object_id();
+
+	return $id && URBIZEN_CHILD_TEMPLATE_GUIDE === get_page_template_slug( $id );
 }
 
 /**
@@ -1271,6 +1288,69 @@ function urbizen_child_enqueue_accueil() {
 add_action( 'wp_enqueue_scripts', 'urbizen_child_enqueue_accueil', 30 );
 
 /* -------------------------------------------------------------------------
+ * GUIDES — PAGES ET ARTICLES DANS UNE SEULE COLLECTION
+ *
+ * Les guides historiques sont des Articles. Les lots SEO 2 et 3 sont gérés
+ * comme Pages enfants de la page affectée à `page_for_posts`, afin qu'ils
+ * restent administrables avec les autres Pages tout en conservant exactement
+ * leur URL `/guides/<slug>/`. La catégorie est partagée entre les deux types :
+ * elle permet à la boucle principale de ne jamais aspirer les pages
+ * commerciales dans l'index des guides.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Autorise les trois catégories de guides sur les Pages WordPress.
+ *
+ * @return void
+ */
+function urbizen_child_categories_sur_pages() {
+	register_taxonomy_for_object_type( 'category', 'page' );
+}
+add_action( 'init', 'urbizen_child_categories_sur_pages', 20 );
+
+/**
+ * Réunit Articles historiques et Pages-guides dans l'index et les catégories.
+ *
+ * @param WP_Query $requete Requête publique principale.
+ * @return void
+ */
+function urbizen_child_requete_collection_guides( $requete ) {
+	if ( is_admin() || ! $requete->is_main_query() ) {
+		return;
+	}
+
+	if ( $requete->is_category() ) {
+		$requete->set( 'post_type', array( 'post', 'page' ) );
+		return;
+	}
+
+	if ( ! $requete->is_home() ) {
+		return;
+	}
+
+	$categories = array();
+	foreach ( URBIZEN_CHILD_CATEGORIES_GUIDES as $slug ) {
+		$terme = get_category_by_slug( $slug );
+		if ( $terme ) {
+			$categories[] = (int) $terme->term_id;
+		}
+	}
+
+	/*
+	 * Échec fermé : si une catégorie attendue a disparu, garder la requête
+	 * WordPress d'origine (Articles seulement) plutôt que d'inclure toutes les
+	 * Pages du site dans `/guides/`.
+	 */
+	if ( count( $categories ) !== count( URBIZEN_CHILD_CATEGORIES_GUIDES ) ) {
+		return;
+	}
+
+	$requete->set( 'post_type', array( 'post', 'page' ) );
+	$requete->set( 'category__in', $categories );
+}
+add_action( 'pre_get_posts', 'urbizen_child_requete_collection_guides' );
+
+/* -------------------------------------------------------------------------
  * GUIDES — HELPERS PARTAGÉS PAR LES PATTERNS
  *
  * Ces deux fonctions vivaient d'abord dans `patterns/guides-grille.php`, qui
@@ -1323,7 +1403,7 @@ const URBIZEN_CHILD_VISUELS_ENTIERS = array(
  * WordPress en cas de collision de nom (`-1`, `-2`…). La comparaison se fait
  * donc sur le radical du fichier, pas sur son nom exact.
  *
- * @param int $id Identifiant de l'article.
+ * @param int $id Identifiant du guide, Article ou Page.
  * @return bool
  */
 function urbizen_child_visuel_entier( $id ) {
@@ -1388,9 +1468,9 @@ function urbizen_child_vignette_guide( $id ) {
 }
 
 /**
- * Première catégorie d'un article, hors « Non classé ».
+ * Première catégorie d'un guide, hors « Non classé ».
  *
- * @param int $id Identifiant de l'article.
+ * @param int $id Identifiant du guide, Article ou Page.
  * @return string Nom échappé, ou chaîne vide.
  */
 function urbizen_child_categorie_guide( $id ) {

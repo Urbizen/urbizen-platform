@@ -5,6 +5,8 @@
  *     wp eval-file scripts/publier-guides-lot-3.php simulation
  *     wp eval-file scripts/publier-guides-lot-3.php
  *
+ * Chaque guide est publié comme Page enfant de « Guides », donc servi sur la
+ * même ligne éditoriale et la même URL `/guides/<slug>/` que le lot 2.
  * La source de vérité de chaque corps reste `content/guides/<slug>.html`.
  * Ce lot ne crée ni ne remplace aucun média : une éventuelle vignette posée
  * manuellement est toujours conservée.
@@ -26,6 +28,17 @@ $source     = getenv( 'URBIZEN_CONTENU' ) ?: dirname( __DIR__ ) . '/content/guid
 
 if ( ! is_dir( $source ) ) {
 	WP_CLI::error( "Répertoire de contenu introuvable : $source" );
+}
+
+$id_index = (int) get_option( 'page_for_posts' );
+$index    = $id_index ? get_post( $id_index ) : null;
+
+if ( ! $index || 'page' !== $index->post_type || 'publish' !== $index->post_status || 'guides' !== $index->post_name ) {
+	WP_CLI::error( 'La page publiée « Guides » doit être affectée à page_for_posts avant toute publication.' );
+}
+
+if ( untrailingslashit( get_permalink( $id_index ) ) !== untrailingslashit( home_url( '/guides/' ) ) ) {
+	WP_CLI::error( 'La page d’index ne répond pas sur /guides/ — publication interrompue pour préserver les URL.' );
 }
 
 $guides = array(
@@ -233,11 +246,19 @@ foreach ( $guides as $g ) {
 		WP_CLI::error( "Catégorie absente : {$g['categorie']} (guide $slug)" );
 	}
 
-	$existant = get_page_by_path( $slug, OBJECT, 'post' );
+	$page     = get_page_by_path( 'guides/' . $slug, OBJECT, 'page' );
+	$article  = get_page_by_path( $slug, OBJECT, 'post' );
+
+	if ( $page && $article && (int) $page->ID !== (int) $article->ID ) {
+		WP_CLI::error( "Collision sur $slug : une Page et un Article distincts existent déjà." );
+	}
+
+	$existant = $page ?: $article;
 	$id       = $existant ? (int) $existant->ID : 0;
 
 	if ( $simulation ) {
-		$resume[] = sprintf( '%-62s %-22s %s', $slug, $g['categorie'], $id ? "mise à jour (ID $id)" : 'création' );
+		$action   = $article ? "conversion Article → Page (ID $id)" : ( $page ? "mise à jour Page (ID $id)" : 'création Page' );
+		$resume[] = sprintf( '%-62s %-22s %s', $slug, $g['categorie'], $action );
 		continue;
 	}
 
@@ -247,7 +268,8 @@ foreach ( $guides as $g ) {
 		'post_content' => $corps,
 		'post_excerpt' => $g['extrait'],
 		'post_status'  => 'publish',
-		'post_type'    => 'post',
+		'post_type'    => 'page',
+		'post_parent'  => $id_index,
 		'post_author'  => $existant ? $existant->post_author : 1,
 	);
 
@@ -263,7 +285,13 @@ foreach ( $guides as $g ) {
 	}
 
 	$id = (int) $resultat;
+	update_post_meta( $id, '_wp_page_template', 'page-guide' );
 	wp_set_post_categories( $id, array( (int) $terme->term_id ), false );
+
+	$url_attendue = home_url( '/guides/' . $slug . '/' );
+	if ( untrailingslashit( get_permalink( $id ) ) !== untrailingslashit( $url_attendue ) ) {
+		WP_CLI::error( "URL inattendue après publication de $slug : " . get_permalink( $id ) );
+	}
 
 	global $wpdb;
 	$table = $wpdb->prefix . 'aioseo_posts';
@@ -325,5 +353,5 @@ foreach ( $resume as $ligne ) {
 WP_CLI::log( str_repeat( '─', 122 ) . "\n" );
 
 if ( ! $simulation ) {
-	WP_CLI::success( count( $guides ) . ' guide(s) lot 3 traité(s). Purger le cache puis contrôler les 20 URL.' );
+	WP_CLI::success( count( $guides ) . ' guide(s) lot 3 publié(s) comme Pages sous /guides/.' );
 }

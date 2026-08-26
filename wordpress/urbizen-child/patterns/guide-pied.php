@@ -62,7 +62,7 @@ $id_guide = get_the_ID();
 $cta      = urbizen_child_cta_guide( $id_guide );
 
 /*
- * Guides voisins : la même catégorie d'abord, l'article courant exclu. Le
+ * Guides voisins : la même catégorie d'abord, le guide courant exclu. Le
  * `no_found_rows` évite un décompte total dont on ne fait rien. Si la catégorie
  * n'a pas encore de voisin, la section disparaît — mieux vaut rien qu'une
  * rangée dépareillée.
@@ -71,7 +71,7 @@ $categories = wp_get_post_categories( $id_guide );
 
 $voisins = new WP_Query(
 	array(
-		'post_type'           => 'post',
+		'post_type'           => array( 'post', 'page' ),
 		'post_status'         => 'publish',
 		'posts_per_page'      => 3,
 		'post__not_in'        => array( $id_guide ),

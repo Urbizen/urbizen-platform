@@ -35,7 +35,7 @@ function check( $label, $cond, $detail = '' ) {
 	if ( ! $cond && '' !== $detail ) { echo '    ' . $detail . "\n"; }
 }
 
-const GABARITS = array( 'home', 'single', 'archive' );
+const GABARITS = array( 'home', 'single', 'archive', 'page-guide' );
 const PATTERNS = array( 'guides-grille', 'guide-entete', 'guide-pied', 'guides-archive-entete' );
 
 // ------------------------------------------------- 1 · les gabarits existent --
@@ -92,6 +92,10 @@ check(
 	'single.html : le corps de l’article est rendu par wp:post-content',
 	str_contains( $contenus['single'], 'wp:post-content' )
 );
+check(
+	'page-guide.html : le corps de la Page est rendu par wp:post-content',
+	str_contains( $contenus['page-guide'], 'wp:post-content' )
+);
 
 // ------------------------------------------------- 4 · les patterns ----------
 
@@ -143,8 +147,10 @@ $fn = file_get_contents( $theme . '/functions.php' );
 // polices, sans charte et sans feuille.
 check( 'functions.php : le contexte « guides » est reconnu',
 	str_contains( $fn, 'function urbizen_child_est_page_guides()' ) );
-check( 'functions.php : il couvre l’index, l’article et les archives',
-	(bool) preg_match( '/is_home\(\)\s*\|\|\s*is_singular\(\s*\'post\'\s*\)\s*\|\|\s*is_category\(\)/', $fn ) );
+check( 'functions.php : il couvre l’index, l’article, la Page-guide et les archives',
+	str_contains( $fn, "is_home() || is_singular( 'post' ) || is_category()" )
+	&& str_contains( $fn, "is_singular( 'page' )" )
+	&& str_contains( $fn, 'URBIZEN_CHILD_TEMPLATE_GUIDE === get_page_template_slug' ) );
 // Le corps de la fonction, et lui seul : un `.*?` non borné aurait couru
 // jusqu'au premier `is_author()` du reste du fichier et échoué à tort.
 preg_match( '/function urbizen_child_est_page_guides\(\)\s*\{(.*?)\n\}/s', $fn, $corps_guides );
@@ -154,6 +160,13 @@ check( 'functions.php : le contexte guides ouvre droit aux feuilles Urbizen',
 	(bool) preg_match( '/function urbizen_child_est_page_urbizen\(\).*?urbizen_child_est_page_guides\(\)/s', $fn ) );
 check( 'functions.php : la feuille des guides est enfilée sur ce seul contexte',
 	(bool) preg_match( '/urbizen_child_est_page_guides\(\)\s*\)\s*\{\s*\$guides_css/s', $fn ) );
+check( 'functions.php : les catégories sont autorisées sur les Pages',
+	str_contains( $fn, "register_taxonomy_for_object_type( 'category', 'page' )" ) );
+check( 'functions.php : la boucle Guides réunit Articles et Pages',
+	str_contains( $fn, "\$requete->set( 'post_type', array( 'post', 'page' ) )" )
+	&& str_contains( $fn, "\$requete->set( 'category__in', \$categories )" ) );
+check( 'guide-pied.php : les voisins réunissent Articles et Pages',
+	str_contains( (string) file_get_contents( $theme . '/patterns/guide-pied.php' ), "'post_type'           => array( 'post', 'page' )" ) );
 
 // Les helpers doivent être ici, et nulle part ailleurs : deux patterns les
 // utilisent, et l'un d'eux est rendu sur une page où l'autre est absent.
@@ -385,6 +398,9 @@ $pied = file_get_contents( $theme . '/patterns/guide-pied.php' );
 check( 'Le gabarit d’article appelle bien le pied de guide',
 	str_contains( $contenus['single'], '"slug":"urbizen-child/guide-pied"' ),
 	'sans cet appel, aucun guide ne sert le CTA' );
+check( 'Le gabarit de Page appelle le même pied de guide',
+	str_contains( $contenus['page-guide'], '"slug":"urbizen-child/guide-pied"' ),
+	'Articles et Pages doivent rester sur la même ligne éditoriale' );
 
 $actions = array(
 	'principal' => array( 'btn-primary', 'Étudier mon projet',  '/#localisation' ),

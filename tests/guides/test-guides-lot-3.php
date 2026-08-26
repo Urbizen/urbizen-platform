@@ -235,6 +235,15 @@ if ( '' !== $publisher ) {
 	lot3_check( 'Publisher : exactement les 20 slugs du lot', $attendus === $slugs_publisher, 'publisher=' . count( $slugs_publisher ) );
 	lot3_check( 'Publisher : mode simulation présent', str_contains( $publisher, "in_array( 'simulation'" ) );
 	lot3_check( 'Publisher : publication idempotente par slug', str_contains( $publisher, 'get_page_by_path' ) );
+	lot3_check( 'Publisher : Page enfant de Guides',
+		str_contains( $publisher, "'post_type'    => 'page'" )
+		&& str_contains( $publisher, "'post_parent'  => \$id_index" )
+		&& str_contains( $publisher, "'_wp_page_template', 'page-guide'" ) );
+	lot3_check( 'Publisher : URL /guides/ contrôlée après publication',
+		str_contains( $publisher, "home_url( '/guides/' . \$slug . '/' )" )
+		&& str_contains( $publisher, 'URL inattendue après publication' ) );
+	lot3_check( 'Publisher : collision Page/Article bloquante',
+		str_contains( $publisher, 'une Page et un Article distincts existent déjà' ) );
 	lot3_check( 'Publisher : métadonnées AIOSEO prévues', str_contains( $publisher, 'aioseo_posts' ) && str_contains( $publisher, 'keyphrases' ) );
 	lot3_check( 'Publisher : ne crée et ne remplace aucun média', ! str_contains( $publisher, 'media_handle_sideload' ) && ! str_contains( $publisher, 'set_post_thumbnail(' ) );
 

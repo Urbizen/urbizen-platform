@@ -103,7 +103,8 @@ $classe_parent = ( $actif( $url_dp ) || $actif( $url_pc ) || $actif( $url_concep
  * Une CLASSE et non `aria-current="page"` : la page courante n'est pas l'index,
  * et le mentir aux lecteurs d'écran serait pire que de ne rien dire.
  */
-$classe_guides = ( is_singular( 'post' ) || is_category() || is_tag() || is_date() )
+$classe_guides = ( is_singular( 'post' ) || is_category() || is_tag() || is_date()
+	|| ( function_exists( 'urbizen_child_est_page_guides' ) && urbizen_child_est_page_guides() ) )
 	? ' class="nav-actif"' : '';
 ?>
 <!-- wp:html -->
