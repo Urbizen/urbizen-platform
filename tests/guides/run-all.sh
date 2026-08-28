@@ -20,27 +20,32 @@ command -v "$PHP_BIN" >/dev/null 2>&1 || {
 
 echecs=0
 
-printf '\n\033[1m── 1/4 — Gabarits, patterns, feuille et contexte\033[0m\n'
+printf '\n\033[1m── 1/5 — Gabarits, patterns, feuille et contexte\033[0m\n'
 "$PHP_BIN" test-guides.php || echecs=$((echecs + 1))
 
 # Le contenant est figé par le banc ci-dessus ; celui-ci fige le CONTENU
 # historique versionné dans content/guides/.
-printf '\n\033[1m── 2/4 — Contenu historique, maillage et règles éditoriales\033[0m\n'
+printf '\n\033[1m── 2/5 — Contenu historique, maillage et règles éditoriales\033[0m\n'
 "$PHP_BIN" test-contenu-guides.php || echecs=$((echecs + 1))
 
 # Le lot 2 a son propre contrat : vingt slugs explicites, structure Gutenberg,
 # sources institutionnelles, liens internes et cohérence du publisher dédié.
-printf '\n\033[1m── 3/4 — Lot SEO 2 : 20 guides et publisher\033[0m\n'
+printf '\n\033[1m── 3/5 — Lot SEO 2 : 20 guides et publisher\033[0m\n'
 "$PHP_BIN" test-guides-lot-2.php || echecs=$((echecs + 1))
 
 # Le lot 3 contrôle vingt nouvelles intentions, leur maillage entrant,
 # les points réglementaires datés et un publisher qui ne touche pas aux médias.
-printf '\n\033[1m── 4/4 — Lot SEO 3 : 20 guides et publisher\033[0m\n'
+printf '\n\033[1m── 4/5 — Lot SEO 3 : 20 guides et publisher\033[0m\n'
 "$PHP_BIN" test-guides-lot-3.php || echecs=$((echecs + 1))
+
+# Le lot 4 vérifie vingt intentions supplémentaires, les sources officielles
+# consultées en 2026, le maillage entrant et leur création comme vraies Pages.
+printf '\n\033[1m── 5/5 — Lot SEO 4 : 20 guides et publisher\033[0m\n'
+"$PHP_BIN" test-guides-lot-4.php || echecs=$((echecs + 1))
 
 printf '\n'
 if [ "$echecs" -eq 0 ]; then
-	printf '\033[32mLes quatre bancs passent.\033[0m\n'
+	printf '\033[32mLes cinq bancs passent.\033[0m\n'
 	exit 0
 fi
 printf '\033[31m%s banc(s) en échec.\033[0m\n' "$echecs"
