@@ -20,37 +20,42 @@ command -v "$PHP_BIN" >/dev/null 2>&1 || {
 
 echecs=0
 
-printf '\n\033[1m── 1/6 — Gabarits, patterns, feuille et contexte\033[0m\n'
+printf '\n\033[1m── 1/7 — Gabarits, patterns, feuille et contexte\033[0m\n'
 "$PHP_BIN" test-guides.php || echecs=$((echecs + 1))
 
 # Le contenant est figé par le banc ci-dessus ; celui-ci fige le CONTENU
 # historique versionné dans content/guides/.
-printf '\n\033[1m── 2/6 — Contenu historique, maillage et règles éditoriales\033[0m\n'
+printf '\n\033[1m── 2/7 — Contenu historique, maillage et règles éditoriales\033[0m\n'
 "$PHP_BIN" test-contenu-guides.php || echecs=$((echecs + 1))
 
 # Le lot 2 a son propre contrat : vingt slugs explicites, structure Gutenberg,
 # sources institutionnelles, liens internes et cohérence du publisher dédié.
-printf '\n\033[1m── 3/6 — Lot SEO 2 : 20 guides et publisher\033[0m\n'
+printf '\n\033[1m── 3/7 — Lot SEO 2 : 20 guides et publisher\033[0m\n'
 "$PHP_BIN" test-guides-lot-2.php || echecs=$((echecs + 1))
 
 # Le lot 3 contrôle vingt nouvelles intentions, leur maillage entrant,
 # les points réglementaires datés et un publisher qui ne touche pas aux médias.
-printf '\n\033[1m── 4/6 — Lot SEO 3 : 20 guides et publisher\033[0m\n'
+printf '\n\033[1m── 4/7 — Lot SEO 3 : 20 guides et publisher\033[0m\n'
 "$PHP_BIN" test-guides-lot-3.php || echecs=$((echecs + 1))
 
 # Le lot 4 vérifie vingt intentions supplémentaires, les sources officielles
 # consultées en 2026, le maillage entrant et leur création comme vraies Pages.
-printf '\n\033[1m── 5/6 — Lot SEO 4 : 20 guides et publisher\033[0m\n'
+printf '\n\033[1m── 5/7 — Lot SEO 4 : 20 guides et publisher\033[0m\n'
 "$PHP_BIN" test-guides-lot-4.php || echecs=$((echecs + 1))
 
 # Le lot 5 poursuit la même arborescence avec vingt intentions inédites,
 # leur profondeur, les sources datées et un maillage entrant contrôlé.
-printf '\n\033[1m── 6/6 — Lot SEO 5 : 20 guides et publisher\033[0m\n'
+printf '\n\033[1m── 6/7 — Lot SEO 5 : 20 guides et publisher\033[0m\n'
 "$PHP_BIN" test-guides-lot-5.php || echecs=$((echecs + 1))
+
+# Le lot 6 ajoute vingt guides commerce, projets, eau et règles territoriales,
+# avec sources au 1er septembre 2026 et publication dans la même arborescence.
+printf '\n\033[1m── 7/7 — Lot SEO 6 : 20 guides et publisher\033[0m\n'
+"$PHP_BIN" test-guides-lot-6.php || echecs=$((echecs + 1))
 
 printf '\n'
 if [ "$echecs" -eq 0 ]; then
-	printf '\033[32mLes six bancs passent.\033[0m\n'
+	printf '\033[32mLes sept bancs passent.\033[0m\n'
 	exit 0
 fi
 printf '\033[31m%s banc(s) en échec.\033[0m\n' "$echecs"
