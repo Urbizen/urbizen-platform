@@ -17,6 +17,8 @@ wp eval-file scripts/publier-villes-lot-1.php
 
 Le script est idempotent. Il affecte le gabarit `page-ville`, maintient la hiérarchie `/villes/<slug>/`, pose les métadonnées AIOSEO et vérifie les URL obtenues.
 
+Après déploiement des fichiers du thème, le publieur invalide aussi le cache des motifs WordPress. Sans cette étape, un nouveau motif peut rester temporairement absent du rendu malgré la présence de son fichier sur le serveur.
+
 ## Vérification
 
 ```sh

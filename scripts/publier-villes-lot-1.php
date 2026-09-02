@@ -38,6 +38,7 @@ if ( ! is_array( $villes ) || 20 !== count( $villes ) ) {
  */
 function urbizen_villes_corps( $ville ) {
 	$nom       = esc_html( $ville['ville'] );
+	$lieu      = 'Le Havre' === $ville['ville'] ? 'au Havre' : 'à ' . $nom;
 	$document  = esc_html( $ville['document'] );
 	$plan_url  = esc_url( $ville['plan_url'] );
 	$depot_url = esc_url( $ville['depot_url'] );
@@ -47,9 +48,9 @@ function urbizen_villes_corps( $ville ) {
 		$faq .= '<details><summary>' . esc_html( $question ) . '</summary><p>' . esc_html( $reponse ) . '</p></details>';
 	}
 
-	return '<!-- wp:paragraph --><p>Vous préparez une extension, une piscine, des panneaux solaires, une clôture ou une modification de façade à ' . $nom . '&nbsp;? La formalité dépend du projet, mais la qualité du dossier dépend toujours d’une lecture précise de la parcelle. Cette page rassemble les repères locaux utiles, sans remplacer l’avis du service instructeur.</p><!-- /wp:paragraph -->' .
-		'<!-- wp:html --><aside class="projet-reponse"><strong>La réponse en bref</strong><p>Avant une déclaration préalable à ' . $nom . ', identifiez le terrain, consultez ' . $document . ', contrôlez les servitudes et protections, puis préparez des plans cohérents avec le formulaire. Urbizen réalise cet accompagnement à distance&nbsp;: il ne s’agit ni d’une mairie ni d’une agence locale.</p></aside><!-- /wp:html -->' .
-		'<!-- wp:heading --><h2 class="wp-block-heading">Quel document d’urbanisme consulter à ' . $nom . '&nbsp;?</h2><!-- /wp:heading -->' .
+	return '<!-- wp:paragraph --><p>Vous préparez une extension, une piscine, des panneaux solaires, une clôture ou une modification de façade ' . $lieu . '&nbsp;? La formalité dépend du projet, mais la qualité du dossier dépend toujours d’une lecture précise de la parcelle. Cette page rassemble les repères locaux utiles, sans remplacer l’avis du service instructeur.</p><!-- /wp:paragraph -->' .
+		'<!-- wp:html --><aside class="projet-reponse"><strong>La réponse en bref</strong><p>Avant une déclaration préalable ' . $lieu . ', identifiez le terrain, consultez ' . $document . ', contrôlez les servitudes et protections, puis préparez des plans cohérents avec le formulaire. Urbizen réalise cet accompagnement à distance&nbsp;: il ne s’agit ni d’une mairie ni d’une agence locale.</p></aside><!-- /wp:html -->' .
+		'<!-- wp:heading --><h2 class="wp-block-heading">Quel document d’urbanisme consulter ' . $lieu . '&nbsp;?</h2><!-- /wp:heading -->' .
 		'<!-- wp:paragraph --><p>' . esc_html( $ville['plan_detail'] ) . '</p><!-- /wp:paragraph -->' .
 		'<!-- wp:paragraph --><p>Commencez par la <a href="' . $plan_url . '" target="_blank" rel="noopener">source officielle du document local</a>, puis confrontez-la au <a href="https://www.geoportail-urbanisme.gouv.fr/" target="_blank" rel="noopener">Géoportail de l’urbanisme</a>. La couleur de la zone ne suffit pas&nbsp;: le règlement écrit, les prescriptions graphiques, les orientations et les annexes peuvent tous modifier la réponse.</p><!-- /wp:paragraph -->' .
 		'<!-- wp:heading --><h2 class="wp-block-heading">Comment lire la parcelle avant de dessiner le projet&nbsp;?</h2><!-- /wp:heading -->' .
@@ -60,13 +61,13 @@ function urbizen_villes_corps( $ville ) {
 		'<!-- wp:paragraph --><p>' . esc_html( $ville['project_detail'] ) . '</p><!-- /wp:paragraph -->' .
 		'<!-- wp:paragraph --><p>La liste exacte dépend de la nature et de la localisation des travaux. Elle comprend généralement un plan de situation, un plan de masse si le volume ou l’emprise change, des façades et toitures, une représentation de l’aspect extérieur et des photographies. Lisez aussi <a href="/guides/dp-ou-permis-de-construire/">DP ou permis de construire</a> et <a href="/guides/dossier-declaration-prealable-pieces-dp1-dp8/">les pièces DP1 à DP8</a> avant de figer le dossier.</p><!-- /wp:paragraph -->' .
 		'<!-- wp:html --><aside class="projet-note"><strong>Point de vigilance</strong><p>Une autorisation d’urbanisme contrôle les règles publiques. Elle ne remplace ni le droit des tiers, ni l’accord de copropriété, ni un bornage, ni les validations techniques nécessaires aux travaux.</p></aside><!-- /wp:html -->' .
-		'<!-- wp:heading --><h2 class="wp-block-heading">Où déposer le dossier à ' . $nom . '&nbsp;?</h2><!-- /wp:heading -->' .
+		'<!-- wp:heading --><h2 class="wp-block-heading">Où déposer le dossier ' . $lieu . '&nbsp;?</h2><!-- /wp:heading -->' .
 		'<!-- wp:paragraph --><p>' . esc_html( $ville['depot_detail'] ) . '</p><!-- /wp:paragraph -->' .
 		'<!-- wp:paragraph --><p>Consultez toujours la <a href="' . $depot_url . '" target="_blank" rel="noopener">procédure officielle de dépôt</a> juste avant l’envoi&nbsp;: adresses, portail et formats acceptés peuvent évoluer. La date de dépôt recevable et les accusés déterminent le calendrier administratif. Les délais généraux sont présentés par <a href="https://www.service-public.fr/particuliers/vosdroits/N319" target="_blank" rel="noopener">Service-Public.fr</a>, mais une consultation ou une demande de pièce peut influer sur le dossier concret.</p><!-- /wp:paragraph -->' .
-		'<!-- wp:heading --><h2 class="wp-block-heading">Comment Urbizen accompagne votre projet à ' . $nom . '&nbsp;?</h2><!-- /wp:heading -->' .
+		'<!-- wp:heading --><h2 class="wp-block-heading">Comment Urbizen accompagne votre projet ' . $lieu . '&nbsp;?</h2><!-- /wp:heading -->' .
 		'<!-- wp:paragraph --><p>Urbizen intervient à distance dans toute la France métropolitaine. Vous transmettez adresse, photographies, croquis, mesures et documents disponibles. Nous vérifions les règles utiles, signalons les points à arbitrer et réalisons les plans et pièces graphiques correspondant à votre projet. Vous relisez et validez le dossier avant de le déposer auprès de la mairie.</p><!-- /wp:paragraph -->' .
-		'<!-- wp:paragraph --><p>Cette organisation évite toute ambiguïté&nbsp;: Urbizen n’a pas besoin d’une agence à ' . $nom . ' pour préparer les documents et ne se présente jamais comme le service urbanisme local. Une visite ou un relevé par un professionnel sur place peut être recommandé lorsque les dimensions, limites, niveaux ou désordres ne peuvent pas être établis de façon fiable à distance.</p><!-- /wp:paragraph -->' .
-		'<!-- wp:heading --><h2 class="wp-block-heading">Questions fréquentes à ' . $nom . '</h2><!-- /wp:heading -->' .
+		'<!-- wp:paragraph --><p>Cette organisation évite toute ambiguïté&nbsp;: Urbizen n’a pas besoin d’une agence ' . $lieu . ' pour préparer les documents et ne se présente jamais comme le service urbanisme local. Une visite ou un relevé par un professionnel sur place peut être recommandé lorsque les dimensions, limites, niveaux ou désordres ne peuvent pas être établis de façon fiable à distance.</p><!-- /wp:paragraph -->' .
+		'<!-- wp:heading --><h2 class="wp-block-heading">Questions fréquentes ' . $lieu . '</h2><!-- /wp:heading -->' .
 		'<!-- wp:html --><div class="projet-faq">' . $faq . '</div><!-- /wp:html -->' .
 		'<!-- wp:heading --><h2 class="wp-block-heading">Sources officielles</h2><!-- /wp:heading -->' .
 		'<!-- wp:html --><div class="projet-sources"><p><strong>Sources consultées le 1er septembre 2026.</strong> Les documents évoluent&nbsp;: vérifiez leur version au jour du dépôt.</p><ul><li><a href="' . $plan_url . '" target="_blank" rel="noopener">Document et règles d’urbanisme — source locale officielle</a></li><li><a href="' . $depot_url . '" target="_blank" rel="noopener">Dépôt des autorisations — source locale officielle</a></li><li><a href="https://www.geoportail-urbanisme.gouv.fr/" target="_blank" rel="noopener">Géoportail de l’urbanisme</a></li><li><a href="https://www.service-public.fr/particuliers/vosdroits/N319" target="_blank" rel="noopener">Autorisations d’urbanisme — Service-Public.fr</a></li></ul></div><!-- /wp:html -->';
@@ -233,6 +234,10 @@ foreach ( $villes as $ville ) {
 }
 
 if ( ! $simulation ) {
+	$theme_actif = wp_get_theme();
+	if ( method_exists( $theme_actif, 'delete_pattern_cache' ) ) {
+		$theme_actif->delete_pattern_cache();
+	}
 	flush_rewrite_rules( false );
 	WP_CLI::success( 'Le hub et les 20 Pages locales sont publiés sous /villes/.' );
 }
