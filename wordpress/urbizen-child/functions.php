@@ -215,6 +215,7 @@ const URBIZEN_CHILD_TEMPLATES_PAGES = array(
 	'page-cgv',
 	'page-confidentialite',
 	'page-guide',
+	'page-ville',
 	/*
 	 * Gabarit UNIQUE des neuf pages projets du cocon « déclaration préalable ».
 	 * Un seul nom ici, pas neuf : le contenu vit dans l'éditeur, sourcé depuis
@@ -228,6 +229,9 @@ const URBIZEN_CHILD_TEMPLATES_PAGES = array(
  * Identifiant du gabarit des pages projets.
  */
 const URBIZEN_CHILD_TEMPLATE_PROJET = 'page-projet-seo';
+
+/** Gabarit commun du cocon local `/villes/`. */
+const URBIZEN_CHILD_TEMPLATE_VILLE = 'page-ville';
 
 /**
  * Identifiant du gabarit commun aux guides gérés comme Pages WordPress.
@@ -968,6 +972,21 @@ function urbizen_child_est_page_projet() {
 }
 
 /**
+ * La page affichée appartient-elle au cocon local `/villes/` ?
+ *
+ * @return bool
+ */
+function urbizen_child_est_page_ville() {
+	if ( ! is_singular() ) {
+		return false;
+	}
+
+	$id = get_queried_object_id();
+
+	return $id && URBIZEN_CHILD_TEMPLATE_VILLE === get_page_template_slug( $id );
+}
+
+/**
  * La page affichée utilise-t-elle le gabarit « Tarifs » ?
  *
  * @return bool
@@ -1212,6 +1231,16 @@ function urbizen_child_enqueue_accueil() {
 	// porte la grille de liens vers ces pages — la règle correspondante y est
 	// scopée `.urbizen-page-dp`, et n'a donc aucun effet ailleurs.
 	if ( urbizen_child_est_page_projet() ) {
+		$projets_css = '/assets/css/urbizen-projets.css';
+
+		if ( file_exists( $dir . $projets_css ) ) {
+			wp_enqueue_style( 'urbizen-projets', $uri . $projets_css, array( 'urbizen-pages' ), (string) filemtime( $dir . $projets_css ) );
+		}
+	}
+
+	// Pages locales : elles réutilisent les composants éprouvés des pages
+	// projets, avec des ajouts strictement scopés `.urbizen-villes`.
+	if ( urbizen_child_est_page_ville() ) {
 		$projets_css = '/assets/css/urbizen-projets.css';
 
 		if ( file_exists( $dir . $projets_css ) ) {

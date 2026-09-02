@@ -155,6 +155,13 @@
 			"postTypes": [
 				"page"
 			]
+		},
+		{
+			"name": "page-ville",
+			"title": "Page locale par ville",
+			"postTypes": [
+				"page"
+			]
 		}
 	],
 	"templateParts": [
