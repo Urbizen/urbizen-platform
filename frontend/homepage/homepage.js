@@ -466,7 +466,7 @@
     return lignes.join("\n");
   }
 
-  var QUALIFICATION_VERSION = 3;
+  var QUALIFICATION_VERSION = 4;
   var QUALIFICATION_MAX_AGE = 30 * 60 * 1000;
 
   function qualificationValide(qualif, projetAttendu, statutAttendu) {

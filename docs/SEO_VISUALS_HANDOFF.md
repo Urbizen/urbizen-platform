@@ -27,7 +27,7 @@ planches de démonstration Urbizen avec le cartouche validé.
 | `/declaration-prealable-abri-de-jardin/` | `seo-projects/abri-jardin-photo.webp` | Abri de jardin en bois installé dans une parcelle résidentielle, illustration d'un projet fictif. |
 | `/declaration-prealable-pergola-carport/` | `seo-projects/pergola-photo.webp` | Pergola en aluminium adossée à la façade arrière d'une maison, illustration d'un projet fictif. |
 | même page, section Carport | `seo-projects/carport-photo.webp` | Carport en aluminium implanté sur l'accès d'une maison, illustration d'un projet fictif. |
-| `/declaration-prealable-transformation-garage/` | `seo-projects/transformation-garage-photo.webp` | Ancienne ouverture de garage remplacée par une large baie vitrée, illustration d'un projet fictif. |
+| `/declaration-prealable-transformation-garage/` | `seo-projects/transformation-garage-piece-de-vie.webp` | Façade de maison dont le garage a été transformé en pièce de vie avec une large baie vitrée, illustration d'un projet fictif. |
 | `/declaration-prealable-panneaux-solaires/` | `seo-projects/panneaux-solaires-photo.webp` | Panneaux photovoltaïques alignés sur un pan de toiture en tuiles, illustration d'un projet fictif. |
 | `/declaration-prealable-fenetre-de-toit/` | `seo-projects/fenetre-toit-photo.webp` | Deux fenêtres de toit intégrées à une toiture en tuiles, illustration d'un projet fictif. |
 | `/declaration-prealable-modification-facade/` | `seo-projects/modification-facade-photo.webp` | Façade de maison avec une grande ouverture et des menuiseries anthracite, illustration d'un projet fictif. |
@@ -80,6 +80,7 @@ Les racines sont :
 - `panneaux-solaires-photo`
 - `pergola-photo`
 - `piscine-photo`
+- `transformation-garage-piece-de-vie`
 - `transformation-garage-photo`
 
 ### Planches Urbizen

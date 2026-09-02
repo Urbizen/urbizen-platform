@@ -199,7 +199,7 @@ check( 'hub : la section projets est ajoutée sans rien retirer',
 $kit_photos   = glob( $theme . '/assets/images/seo-projects/*.webp' );
 $kit_planches = glob( $theme . '/assets/images/dossier/dp*-cartouche.webp' );
 $kit_guides   = glob( $theme . '/assets/images/seo-guides-v2/*.webp' );
-check( 'Le kit photographique est installé (44 fichiers)', 44 === count( $kit_photos ), count( $kit_photos ) . ' trouvé(s)' );
+check( 'Le kit photographique est installé (48 fichiers)', 48 === count( $kit_photos ), count( $kit_photos ) . ' trouvé(s)' );
 check( 'Les sept planches au cartouche sont présentes', 7 === count( $kit_planches ), count( $kit_planches ) . ' trouvée(s)' );
 check( 'Le kit visuel des guides v2 est installé (72 fichiers)', 72 === count( $kit_guides ), count( $kit_guides ) . ' trouvé(s)' );
 
@@ -529,6 +529,27 @@ foreach ( PAGES_PROJETS as $slug ) {
 	check( "page $slug : emploie le terme « déclaration préalable »",
 		str_contains( $src[ "/$slug/" ], 'déclaration préalable' ) );
 }
+
+/*
+ * TRANSFORMATION DE GARAGE — RÈGLE SPÉCIALE DEPUIS MARS 2026
+ *
+ * Avant l'ajout du g) à R.421-17, la page réutilisait les seuils d'une
+ * extension et annonçait à tort un permis au-delà de 20/40 m² ou de 150 m² au
+ * total. Cette erreur est commerciale autant que réglementaire : elle envoie
+ * un prospect vers la mauvaise prestation. Le garde-fou porte donc sur ce que
+ * la page affirme ET sur ce qu'elle ne doit plus jamais affirmer.
+ */
+$garage = $src['/declaration-prealable-transformation-garage/'];
+check( 'transformation garage : règle applicable depuis mars 2026',
+	str_contains( $garage, 'Depuis mars 2026' ) || str_contains( $garage, 'depuis mars 2026' ) );
+check( 'transformation garage : DP au-delà de 5 m² sans plafond',
+	str_contains( $garage, 'plus de 5&nbsp;m²' ) && str_contains( $garage, 'sans plafond' ) );
+check( 'transformation garage : aucune ancienne bascule à 150 m²',
+	! preg_match( '/150(?:&nbsp;|\s)*m²/u', $garage ) );
+check( 'transformation garage : modification extérieure couverte quelle que soit la surface',
+	str_contains( $garage, "quelle que soit la surface" ) );
+check( 'transformation garage : la source officielle à jour est liée',
+	str_contains( $garage, 'LEGIARTI000053561259' ) && str_contains( $garage, 'F36776' ) );
 
 // « Velux » est une marque : elle ne doit pas structurer la page.
 $toit = $src['/declaration-prealable-fenetre-de-toit/'];

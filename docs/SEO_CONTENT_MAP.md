@@ -133,13 +133,13 @@ Type : **page WordPress**, gabarit `page-projet-seo`. Balisage `WebPage` +
 | | |
 |---|---|
 | **Intention** | commerciale |
-| **Mot-clé principal** | transformation garage en pièce habitable autorisation |
+| **Mot-clé principal** | déclaration préalable transformation garage |
 | **Longues traînes** | déclaration préalable transformation garage · garage en chambre déclaration · garage en studio autorisation · remplacer porte de garage par baie vitrée · transformation garage surface de plancher · garage changement de destination |
-| **Title** | Transformer un garage : le dossier à déposer \| Urbizen |
-| **Meta** | Façade modifiée, surface de plancher créée, stationnement du PLU : ce que la transformation d'un garage déclenche vraiment, et le dossier associé. |
+| **Title** | Déclaration préalable transformation garage \| UrbiZen |
+| **Meta** | Vous transformez votre garage en chambre ou pièce de vie ? UrbiZen prépare votre déclaration préalable complète : CERFA, plans et pièces graphiques. |
 | **Sources** | R.111-22, R\*421-17, R.151-30, R.151-33, L.151-30 |
-| **Vigilance** | distinguer explicitement modification de façade, création de surface de plancher et changement de destination — trois choses souvent confondues. |
-| **Statut** | à publier |
+| **Vigilance** | depuis mars 2026, R.421-17 g) soumet la transformation de plus de 5 m² à DP sans plafond ; distinguer aussi la modification de façade et le changement de destination. |
+| **Statut** | publié, actualisé le 2 septembre 2026 |
 
 ### 2.6 · `/declaration-prealable-panneaux-solaires/`
 

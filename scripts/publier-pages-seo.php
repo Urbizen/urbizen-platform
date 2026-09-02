@@ -2,7 +2,7 @@
 /**
  * Publication du cocon SEO « projets » — 9 pages et 12 guides.
  *
- *     wp eval-file scripts/publier-pages-seo.php [simulation]
+ *     wp eval-file scripts/publier-pages-seo.php [simulation] [slug ...]
  *
  * Même mécanique que `publier-guides.php`, dont ce script reprend les
  * garde-fous : recherche par SLUG et non par identifiant, sources lues au
@@ -16,8 +16,9 @@
  * n'est pas cosmétique : une page commerciale n'a pas à figurer dans l'index
  * des guides ni dans son flux.
  *
- * « simulation » est un argument POSITIONNEL : `wp eval-file` refuse les
- * options qu'il ne connaît pas.
+ * « simulation » et les slugs sont des arguments POSITIONNELS : `wp eval-file`
+ * refuse les options qu'il ne connaît pas. Sans slug, les 21 contenus sont
+ * traités ; avec un ou plusieurs slugs, la publication reste ciblée.
  *
  * @package Urbizen
  */
@@ -102,13 +103,13 @@ $contenus = array(
 	array(
 		'type'      => 'page',
 		'slug'      => 'declaration-prealable-transformation-garage',
-		'titre'     => 'Transformer un garage en pièce de vie : la démarche',
-		'extrait'   => 'Façade modifiée, surface de plancher créée, stationnement du PLU : trois notions distinctes que ce projet met en jeu d’un coup.',
-		'mot_cle'   => 'transformation garage en pièce habitable autorisation',
-		'seo_titre' => 'Transformer un garage : le dossier à déposer | Urbizen',
-		'seo_desc'  => 'Façade modifiée, surface de plancher créée, stationnement du PLU : ce que la transformation d’un garage déclenche vraiment, et le dossier associé.',
-		'image'     => 'seo-projects/transformation-garage-photo.webp',
-		'image_alt' => 'Ancienne ouverture de garage remplacée par une large baie vitrée, illustration d’un projet fictif.',
+		'titre'     => 'Déclaration préalable pour transformer votre garage en pièce de vie',
+		'extrait'   => 'UrbiZen prépare votre déclaration préalable complète : CERFA, plans et pièces graphiques adaptés à la transformation de votre garage.',
+		'mot_cle'   => 'déclaration préalable transformation garage',
+		'seo_titre' => 'Déclaration préalable transformation garage | UrbiZen',
+		'seo_desc'  => 'Vous transformez votre garage en chambre ou pièce de vie ? UrbiZen prépare votre déclaration préalable complète : CERFA, plans et pièces graphiques.',
+		'image'     => 'seo-projects/transformation-garage-piece-de-vie.webp',
+		'image_alt' => 'Façade de maison dont le garage a été transformé en pièce de vie avec une large baie vitrée, illustration d’un projet fictif.',
 	),
 	array(
 		'type'      => 'page',
@@ -305,6 +306,34 @@ $contenus = array(
 		'image_alt' => 'Formulaire administratif, dossier et plan de maison disposés sur un bureau, projet fictif.',
 	),
 );
+
+/*
+ * PUBLICATION CIBLÉE
+ *
+ * Une correction ponctuelle ne doit pas réécrire vingt autres contenus. Les
+ * slugs passés après le script filtrent donc le manifeste, tout en refusant
+ * explicitement une faute de frappe qui sinon donnerait un faux succès vide.
+ */
+$slugs_demandes = array_values(
+	array_filter(
+		array_map( 'strval', (array) ( $args ?? array() ) ),
+		static fn( $arg ) => 'simulation' !== $arg
+	)
+);
+
+if ( $slugs_demandes ) {
+	$slugs_disponibles = array_column( $contenus, 'slug' );
+	$slugs_inconnus    = array_values( array_diff( $slugs_demandes, $slugs_disponibles ) );
+	if ( $slugs_inconnus ) {
+		WP_CLI::error( 'Slug inconnu : ' . implode( ', ', $slugs_inconnus ) );
+	}
+	$contenus = array_values(
+		array_filter(
+			$contenus,
+			static fn( $contenu ) => in_array( $contenu['slug'], $slugs_demandes, true )
+		)
+	);
+}
 
 WP_CLI::log( $simulation ? "\n=== SIMULATION — aucune écriture ===\n" : "\n=== PUBLICATION ===\n" );
 

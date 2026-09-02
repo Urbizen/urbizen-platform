@@ -854,7 +854,7 @@
       "rule": "R.421-17 g)"
     },
     {
-      "nom": "transformation garage 25 m² hors zone U — permis",
+      "nom": "transformation garage 25 m² hors zone U — déclaration sans plafond",
       "donnees": {
         "projet": "transformation",
         "ferme_couvert": true,
@@ -863,11 +863,11 @@
         "sp_creee": 25,
         "zone_u": false
       },
-      "attendu": "pcmi",
-      "rule": "R.421-14 a)"
+      "attendu": "dp",
+      "rule": "R.421-17 g)"
     },
     {
-      "nom": "transformation garage 25 m² zone U total 200 — permis",
+      "nom": "transformation garage 25 m² zone U total 200 — déclaration sans plafond",
       "donnees": {
         "projet": "transformation",
         "ferme_couvert": true,
@@ -879,8 +879,8 @@
         "personne_physique": true,
         "usage_agricole": false
       },
-      "attendu": "pcmi",
-      "rule": "R.421-14 b) + R.431-2"
+      "attendu": "dp",
+      "rule": "R.421-17 g)"
     },
     {
       "nom": "transformation garage 25 m² zone U total 120 — déclaration",
@@ -898,7 +898,7 @@
       "attendu": "dp"
     },
     {
-      "nom": "transformation garage 25 m² zone inconnue — décisive",
+      "nom": "transformation garage 25 m² zone inconnue — zone non décisive",
       "donnees": {
         "projet": "transformation",
         "ferme_couvert": true,
@@ -906,8 +906,8 @@
         "local_rattache": "maison",
         "sp_creee": 25
       },
-      "attendu": "confirm",
-      "rule": "R.421-14 b)"
+      "attendu": "dp",
+	  "rule": "R.421-17 g)"
     },
     {
       "nom": "dépendance séparée non habitable → logement, sans travaux de structure",

@@ -343,9 +343,10 @@
 			return resultat("confirm", "R.111-22", "La hauteur ne suffit pas à savoir si des combles, un sous-sol ou une dépendance comptent déjà dans la surface de plancher.", ["surface_deja_plancher"]);
 		}
 
-		/* R.421-17 g) : plus de cinq mètres carrés de surface close et
-		   couverte deviennent de la surface de plancher. Au-delà des seuils de
-		   R.421-14, le permis reprend la main. */
+		/* R.421-17 g), applicable depuis mars 2026 : plus de cinq mètres
+		   carrés de surface close et couverte deviennent de la surface de
+		   plancher. Cette transformation relève de la déclaration préalable
+		   sans plafond ; les seuils propres aux extensions ne s'appliquent pas. */
 		if (cree <= S.EXISTANT_DP) {
 			if (d.modifie_aspect_exterieur === true) {
 				return resultat("dp", "R.421-17 a)", "Transformation de " + cree + " m² avec modification de l'aspect extérieur : déclaration préalable.");
@@ -356,16 +357,7 @@
 			return resultat("confirm", "R.421-17 g)", "Transformation de " + cree + " m² : sous le seuil de 5 m², la formalité dépend des travaux extérieurs.", ["modifie_aspect_exterieur"]);
 		}
 
-		var donneesSeuils = {};
-		for (var cle in d) {
-			if (Object.prototype.hasOwnProperty.call(d, cle)) { donneesSeuils[cle] = d[cle]; }
-		}
-		donneesSeuils.emprise_creee = 0;
-		var surSeuils = surExistant(donneesSeuils, "Transformation");
-		if (surSeuils.status === "dp") {
-			return resultat("dp", "R.421-17 g)", "Transformation de " + cree + " m² de surface close et couverte en surface de plancher : déclaration préalable.");
-		}
-		return surSeuils;
+		return resultat("dp", "R.421-17 g)", "Transformation de " + cree + " m² de surface close et couverte en surface de plancher : déclaration préalable sans plafond de surface.");
 	}
 
 	/* ----------------------------------------------------------- le routeur -- */

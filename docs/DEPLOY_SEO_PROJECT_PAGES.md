@@ -1,5 +1,23 @@
 # Publication du cocon SEO « projets » — journal de déploiement
 
+## Mise à jour du 2 septembre 2026 — transformation de garage
+
+- Page `declaration-prealable-transformation-garage` mise à jour sans changer
+  son URL ni son identifiant WordPress (`1229`).
+- Règle alignée sur l'article R.421-17 g) applicable depuis mars 2026 : plus de
+  5 m² transformés relèvent d'une déclaration préalable sans plafond.
+- Titre, description et requête cible AIOSEO remplacés par les valeurs de la
+  nouvelle page commerciale ; tarif maintenu à 249 €.
+- Nouveau visuel principal fourni le 2 septembre, optimisé en WebP et installé
+  comme image mise en avant (`transformation-garage-piece-de-vie.webp`).
+- Page façade, guide du seuil de 150 m² et moteurs de qualification navigateur
+  et serveur corrigés pour ne plus réintroduire l'ancienne bascule en permis.
+- Sauvegarde préalable vérifiée :
+  `/home/u328261530/backups/urbizen-garage-20260902-162307/`.
+- Contrôles après publication : URL 200, indexable, canonical autonome, sitemap,
+  métadonnées, image, maillage, rendu 1280 px et 390 px, 106 cas de
+  qualification et non-régressions du cocon — tous conformes.
+
 **16 août 2026.** Branche `feat/pages-seo-projets`, partie de `main` à
 `834bf84`. 21 contenus publiés : 9 pages, 12 guides.
 

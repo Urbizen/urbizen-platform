@@ -381,15 +381,10 @@ final class QualificationUrbanisme {
 			return self::r( self::A_CONFIRMER, 'R.421-17 g)', 'Transformation de ' . self::m( $cree ) . ' m² : sous le seuil de 5 m², la formalité dépend des travaux extérieurs.', array( 'modifie_aspect_exterieur' ) );
 		}
 
-		$donnees_seuils                    = $donnees;
-		$donnees_seuils['emprise_creee'] = 0;
-		$sur_seuils                       = self::sur_existant( $donnees_seuils, 'Transformation' );
-
-		if ( self::DP === $sur_seuils['status'] ) {
-			return self::r( self::DP, 'R.421-17 g)', 'Transformation de ' . self::m( $cree ) . ' m² de surface close et couverte en surface de plancher : déclaration préalable.' );
-		}
-
-		return $sur_seuils;
+		/* Depuis mars 2026, R.421-17 g) soumet cette transformation à DP sans
+		 * plafond de surface. Les seuils de R.421-14 applicables aux extensions
+		 * ne doivent donc plus être réutilisés pour ce sous-parcours. */
+		return self::r( self::DP, 'R.421-17 g)', 'Transformation de ' . self::m( $cree ) . ' m² de surface close et couverte en surface de plancher : déclaration préalable sans plafond de surface.' );
 	}
 
 	/* ------------------------------------------------------------ outils -- */

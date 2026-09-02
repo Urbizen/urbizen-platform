@@ -22,6 +22,7 @@ Chaque racine existe en 1500, 960, 704 et 352 pixels :
 - `pergola-photo`
 - `carport-photo`
 - `transformation-garage-photo`
+- `transformation-garage-piece-de-vie`
 - `panneaux-solaires-photo`
 - `fenetre-toit-photo`
 - `modification-facade-photo`

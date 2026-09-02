@@ -95,13 +95,13 @@ function lireAdresse(f) {
 
   const maintenant = Date.now();
   const qualification = (statut, createdAt) => ({
-    version: 3, parcours_id: "parcours-test", projet: "extension", created_at: createdAt,
+    version: 4, parcours_id: "parcours-test", projet: "extension", created_at: createdAt,
     donnees: { projet: "extension", sp_creee: 60, emprise_creee: 60 },
     verdict: { status: statut, rule: "R.421-14 a)", reason: "test", missing: [] }
   });
   f.contentWindow.sessionStorage.setItem("urbizen:projet", "extension");
   f.contentWindow.sessionStorage.setItem("urbizen:parcours", JSON.stringify({
-    version: 3, parcours_id: "parcours-test", projet: "extension", created_at: maintenant
+    version: 4, parcours_id: "parcours-test", projet: "extension", created_at: maintenant
   }));
   f.contentWindow.sessionStorage.setItem("urbizen:qualification", JSON.stringify(qualification("pcmi", maintenant - 31 * 60 * 1000)));
   await charger(f, "/frontend/formulaires/pc-formulaire.html");
@@ -109,7 +109,7 @@ function lireAdresse(f) {
 
   f.contentWindow.sessionStorage.setItem("urbizen:projet", "extension");
   f.contentWindow.sessionStorage.setItem("urbizen:parcours", JSON.stringify({
-    version: 3, parcours_id: "parcours-test", projet: "extension", created_at: maintenant
+    version: 4, parcours_id: "parcours-test", projet: "extension", created_at: maintenant
   }));
   f.contentWindow.sessionStorage.setItem("urbizen:qualification", JSON.stringify(qualification("dp", maintenant)));
   await charger(f, "/frontend/formulaires/pc-formulaire.html");
@@ -118,7 +118,7 @@ function lireAdresse(f) {
   f.contentWindow.sessionStorage.setItem("urbizen:projet", "extension");
   f.contentWindow.sessionStorage.setItem("urbizen:qualification", JSON.stringify(qualification("pcmi", maintenant)));
   f.contentWindow.sessionStorage.setItem("urbizen:parcours", JSON.stringify({
-    version: 3, parcours_id: "autre-parcours", projet: "extension", created_at: maintenant
+    version: 4, parcours_id: "autre-parcours", projet: "extension", created_at: maintenant
   }));
   await charger(f, "/frontend/formulaires/pc-formulaire.html");
   const mauvaisParcours = lire(f);
