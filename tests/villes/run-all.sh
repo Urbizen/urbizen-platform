@@ -8,8 +8,9 @@ BASE="${1:-https://urbizen.fr}"
 echecs=0
 
 "$PHP_BIN" test-villes-lot-1.php || echecs=$((echecs + 1))
+"$PHP_BIN" test-villes-lot-2.php || echecs=$((echecs + 1))
 if [ -n "$BASE" ]; then
-	"$NODE_BIN" test-villes-en-ligne.mjs "$BASE" || echecs=$((echecs + 1))
+	"$NODE_BIN" test-villes-70-en-ligne.mjs "$BASE" || echecs=$((echecs + 1))
 fi
 
 if [ "$echecs" -gt 0 ]; then
