@@ -99,21 +99,22 @@ function lot7_liste( array $elements ): string {
 	return "<!-- wp:list -->\n<ul class=\"wp-block-list\">$items</ul>\n<!-- /wp:list -->\n\n";
 }
 
-function lot7_cta( string $formulaire, bool $final = false ): string {
+function lot7_cta( string $formulaire ): string {
 	$url   = 'pc' === $formulaire ? '/formulaire-permis-de-construire/' : '/formulaire-declaration-prealable/';
-	$titre = $final ? 'Confiez votre dossier à Urbizen' : 'Urbizen prépare votre dossier complet';
-	$texte = $final
-		? 'Décrivez votre projet dans le formulaire. Urbizen étudie les éléments transmis, confirme la prestation adaptée puis prépare les formulaires, plans et pièces graphiques nécessaires à votre demande.'
-		: 'Vous n’avez pas seulement besoin de connaître la règle : le dossier doit être produit. Urbizen prépare pour vous le formulaire, les plans et les pièces graphiques, puis réunit un ensemble cohérent prêt à déposer. L’étude initiale et le devis sont gratuits.';
-	$label = $final ? 'Démarrer mon dossier' : 'Faire préparer mon dossier par Urbizen';
+	$titre = 'Urbizen prépare votre dossier complet';
+	$texte = 'Vous nous décrivez votre projet. Urbizen prépare le formulaire, les plans et les pièces graphiques adaptés, puis vous remet un dossier complet prêt à déposer en mairie. L’étude initiale et le devis sont gratuits.';
+	$label = 'Faire préparer mon dossier';
 
-	return '<!-- wp:group {"className":"guide-cta"} -->' . "\n"
-		. '<div class="wp-block-group guide-cta">' . "\n"
+	return '<!-- wp:group {"className":"guide-cta guide-cta--inline"} -->' . "\n"
+		. '<div class="wp-block-group guide-cta guide-cta--inline">' . "\n"
+		. '<!-- wp:paragraph {"className":"guide-cta-marque"} -->' . "\n"
+		. '<p class="guide-cta-marque">Le service Urbizen</p>' . "\n"
+		. '<!-- /wp:paragraph -->' . "\n\n"
 		. '<!-- wp:paragraph {"className":"guide-cta-title"} -->' . "\n"
 		. '<p class="guide-cta-title"><strong>' . lot7_e( $titre ) . '</strong></p>' . "\n"
 		. '<!-- /wp:paragraph -->' . "\n\n"
 		. '<!-- wp:paragraph -->' . "\n<p>" . lot7_e( $texte ) . "</p>\n<!-- /wp:paragraph -->\n\n"
-		. '<!-- wp:buttons -->' . "\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"$url\">" . lot7_e( $label ) . "</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n"
+		. '<!-- wp:buttons {"className":"guide-cta-actions"} -->' . "\n<div class=\"wp-block-buttons guide-cta-actions\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button btn btn-primary\" href=\"$url\">" . lot7_e( $label ) . "</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n"
 		. "</div>\n<!-- /wp:group -->\n\n";
 }
 
@@ -229,7 +230,6 @@ foreach ( $guides as $numero => $guide ) {
 
 	$corps .= "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Guides complémentaires</h2>\n<!-- /wp:heading -->\n\n";
 	$corps .= "<!-- wp:list -->\n<ul class=\"wp-block-list\"><li><a href=\"/guides/" . lot7_e( $guide['liens'][0] ) . "/\">" . lot7_e( $titres_par_slug[ $guide['liens'][0] ] ) . "</a></li><li><a href=\"/guides/" . lot7_e( $guide['liens'][1] ) . "/\">" . lot7_e( $titres_par_slug[ $guide['liens'][1] ] ) . "</a></li></ul>\n<!-- /wp:list -->\n\n";
-	$corps .= lot7_cta( $guide['formulaire'], true );
 
 	$sources = array();
 	foreach ( $profil['sources'] as $source ) {

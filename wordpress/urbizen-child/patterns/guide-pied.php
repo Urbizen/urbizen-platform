@@ -19,22 +19,24 @@
  * validées. Si une catégorie inconnue apparaît, le repli s'applique — aucun
  * lien mort, aucune orientation fausse.
  *
- * TROIS ACTIONS, DEUX BOUTONS, UN SEUL TITRE
+ * DEUX ACTIONS, UN BOUTON, UN SEUL TITRE
  *
- * Le bloc a hésité : d'abord `/contact/`, puis deux ancres d'accueil avec la
- * prestation reléguée en lien de texte, puis l'inverse. Il se cale ici sur le
- * tunnel du site, et n'en bouge plus :
+ * L'action principale doit être immédiatement compréhensible : Urbizen prépare
+ * le dossier. Les Pages du lot 7 mémorisent le type de formulaire à utiliser,
+ * afin qu'un sujet permis ne mène jamais au formulaire de déclaration
+ * préalable. Les guides plus anciens conservent le parcours de qualification.
  *
- *   bouton principal    « Étudier mon projet »   → /#localisation
- *   bouton secondaire   « Poser mes questions »  → /#demander-des-renseignements
- *   lien de texte       « Tarifs et délais »     → /tarifs/
+ *   bouton principal    « Faire préparer mon dossier » → formulaire DP ou PC
+ *   repli historique    même libellé                    → /#localisation
+ *   lien de texte       « Tarifs et délais »            → /tarifs/
  *
- * DEUX BOUTONS, PAS TROIS. Trois appels à l'action de même poids ne
- * hiérarchisent plus rien. Le troisième chemin existe, en lien.
+ * UN BOUTON, PAS DEUX. Deux actions de même poids diluaient le message et la
+ * capture de recette montrait en plus les boutons Gutenberg comme de simples
+ * liens. Le tarif reste disponible en lien secondaire.
  *
- * « Démarrer mon projet » NE DOIT PAS REVENIR. Le site a été harmonisé sur
- * « Étudier mon projet » pour cette ancre ; un banc refuse l'ancien libellé
- * dans ce pattern.
+ * « Démarrer mon projet » NE DOIT PAS REVENIR. Le libellé décrit désormais
+ * exactement la prestation — « Faire préparer mon dossier » — et un banc
+ * refuse l'ancien libellé dans ce pattern.
  *
  * Le titre est commun aux dix-huit guides. Ce qui varie — le texte et les trois
  * points — vient de `urbizen_child_cta_guide()`, par catégorie : c'est ce qui
@@ -60,6 +62,15 @@ defined( 'ABSPATH' ) || exit;
 
 $id_guide = get_the_ID();
 $cta      = urbizen_child_cta_guide( $id_guide );
+$type_formulaire = sanitize_key( (string) get_post_meta( $id_guide, '_urbizen_guide_formulaire', true ) );
+
+if ( 'pc' === $type_formulaire ) {
+	$url_formulaire = home_url( '/formulaire-permis-de-construire/' );
+} elseif ( 'dp' === $type_formulaire ) {
+	$url_formulaire = home_url( '/formulaire-declaration-prealable/' );
+} else {
+	$url_formulaire = home_url( '/#localisation' );
+}
 
 /*
  * Guides voisins : la même catégorie d'abord, le guide courant exclu. Le
@@ -85,9 +96,9 @@ $id_index  = (int) get_option( 'page_for_posts' );
 $url_index = $id_index ? get_permalink( $id_index ) : '';
 ?>
 <!-- wp:html -->
-<aside class="guide-cta" aria-labelledby="guide-cta-titre">
+<aside class="guide-cta guide-cta--final" aria-labelledby="guide-cta-titre">
   <p class="guide-cta-marque">Le service Urbizen</p>
-  <h2 id="guide-cta-titre">Besoin d’aide pour votre projet&nbsp;?</h2>
+  <h2 id="guide-cta-titre">Confiez votre dossier d’urbanisme à Urbizen</h2>
   <p><?php echo esc_html( $cta['texte'] ); ?></p>
 	<?php $points = (array) ( $cta['points'] ?? array() ); ?>
 	<?php if ( array() !== $points ) : ?>
@@ -98,8 +109,7 @@ $url_index = $id_index ? get_permalink( $id_index ) : '';
   </ul>
 	<?php endif; ?>
   <div class="guide-cta-actions">
-    <a class="btn btn-primary" href="<?php echo esc_url( home_url( '/#localisation' ) ); ?>">Étudier mon projet</a>
-    <a class="btn btn-ghost" href="<?php echo esc_url( home_url( '/#demander-des-renseignements' ) ); ?>">Poser mes questions</a>
+    <a class="btn btn-primary" href="<?php echo esc_url( $url_formulaire ); ?>">Faire préparer mon dossier</a>
   </div>
   <p class="guide-cta-lien"><a href="<?php echo esc_url( home_url( '/tarifs/' ) ); ?>">Tarifs et délais</a></p>
 </aside>

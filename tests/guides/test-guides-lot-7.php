@@ -85,9 +85,9 @@ foreach ( $guides as $guide ) {
 	$fermes  = preg_match_all( '#<!--\s+/wp:[a-z0-9\/-]+\s+-->#', $src );
 	lot7_check( "$slug : délimiteurs Gutenberg équilibrés", $ouverts === $fermes, "$ouverts ouvert(s), $fermes fermé(s)" );
 
-	lot7_check( "$slug : deux encadrés d’appel à l’action", 2 === substr_count( $src, 'class="wp-block-group guide-cta"' ) );
-	lot7_check( "$slug : Urbizen dit explicitement préparer le dossier", str_contains( $src, 'Urbizen prépare votre dossier complet' ) && str_contains( $src, 'Confiez votre dossier à Urbizen' ) );
-	lot7_check( "$slug : deux boutons vers un formulaire principal", 2 === preg_match_all( '#href="/formulaire-(?:declaration-prealable|permis-de-construire)/"#', $src ) );
+	lot7_check( "$slug : un CTA intermédiaire, sans doublon avant les sources", 1 === substr_count( $src, 'class="wp-block-group guide-cta guide-cta--inline"' ) && ! str_contains( $src, 'Confiez votre dossier à Urbizen' ) );
+	lot7_check( "$slug : Urbizen dit explicitement préparer le dossier", str_contains( $src, 'Urbizen prépare votre dossier complet' ) && str_contains( $src, 'formulaire, les plans et les pièces graphiques' ) );
+	lot7_check( "$slug : un vrai bouton vers le formulaire principal", 1 === preg_match_all( '#class="wp-block-button__link wp-element-button btn btn-primary" href="/formulaire-(?:declaration-prealable|permis-de-construire)/"#', $src ) );
 	lot7_check( "$slug : étude initiale et devis gratuits annoncés", str_contains( $src, 'L’étude initiale et le devis sont gratuits' ) );
 
 	preg_match_all( '/<a\b[^>]*target="_blank"[^>]*>/i', $src, $externes );
@@ -129,6 +129,7 @@ lot7_check( 'Publisher : catalogue JSON et garde-fou de 50 guides', str_contains
 lot7_check( 'Publisher : mode simulation présent', str_contains( $publisher, "in_array( 'simulation'" ) );
 lot7_check( 'Publisher : publication idempotente par slug', str_contains( $publisher, 'get_page_by_path' ) );
 lot7_check( 'Publisher : Page enfant de Guides', str_contains( $publisher, "'post_type'    => 'page'" ) && str_contains( $publisher, "'post_parent'  => \$id_index" ) && str_contains( $publisher, "'_wp_page_template', 'page-guide'" ) );
+lot7_check( 'Publisher : formulaire DP ou PC mémorisé pour le CTA final', str_contains( $publisher, "'_urbizen_guide_formulaire'" ) );
 lot7_check( 'Publisher : métadonnées AIOSEO prévues', str_contains( $publisher, 'aioseo_posts' ) && str_contains( $publisher, 'keyphrases' ) );
 lot7_check( 'Publisher : ne touche à aucun média', ! str_contains( $publisher, 'media_handle_sideload' ) && ! str_contains( $publisher, 'set_post_thumbnail(' ) );
 

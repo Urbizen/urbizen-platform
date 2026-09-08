@@ -300,7 +300,7 @@ check( 'Le chapô du hero d’article vient de la colonne lui aussi',
  * pense — et seuls les objets nommés en sortent.
  */
 check( 'Tout bloc du contenu prend la colonne par défaut',
-	(bool) preg_match( '/\.guide-corps \.entry-content > \* \{[^}]*max-width: var\(--u-guide-col\)/s', $css ) );
+	(bool) preg_match( '/\.guide-corps \.entry-content > \* \{[^}]*width: 100%[^}]*max-width: var\(--u-guide-col\)[^}]*box-sizing: border-box/s', $css ) );
 
 /*
  * B · CE QUI SE REGARDE. Le corps est le CADRE, pas la colonne : c'est ce qui
@@ -402,29 +402,26 @@ check( 'Le gabarit de Page appelle le même pied de guide',
 	str_contains( $contenus['page-guide'], '"slug":"urbizen-child/guide-pied"' ),
 	'Articles et Pages doivent rester sur la même ligne éditoriale' );
 
-$actions = array(
-	'principal' => array( 'btn-primary', 'Étudier mon projet',  '/#localisation' ),
-	'secondaire'=> array( 'btn-ghost',   'Poser mes questions', '/#demander-des-renseignements' ),
-);
-foreach ( $actions as $rang => $attendu ) {
-	list( $classe, $libelle, $ancre ) = $attendu;
-	check( "CTA · le bouton $rang porte « $libelle »",
-		(bool) preg_match( '~' . $classe . '[^\n]*>' . preg_quote( $libelle, '~' ) . '<~u', $pied ) );
-	check( "CTA · le bouton $rang mène à $ancre",
-		(bool) preg_match( '~' . $classe . '[^\n]*' . preg_quote( $ancre, '~' ) . '~', $pied ) );
-}
+check( 'CTA · le bouton principal porte « Faire préparer mon dossier »',
+	(bool) preg_match( '~btn-primary[^\n]*>Faire préparer mon dossier<~u', $pied ) );
+check( 'CTA · le formulaire final suit la méta DP ou PC du guide',
+	str_contains( $pied, "'_urbizen_guide_formulaire'" )
+	&& str_contains( $pied, "'/formulaire-declaration-prealable/'" )
+	&& str_contains( $pied, "'/formulaire-permis-de-construire/'" ) );
+check( 'CTA · les anciens guides conservent le parcours de qualification',
+	str_contains( $pied, "'/#localisation'" ) );
 check( 'CTA · le lien de texte porte « Tarifs et délais » et mène à /tarifs/',
 	(bool) preg_match( '~guide-cta-lien[^\n]*/tarifs/[^\n]*>Tarifs et délais<~u', $pied ) );
 
 /*
- * DEUX BOUTONS, PAS TROIS. Trois appels à l'action de même poids ne
- * hiérarchisent plus rien. On compte les boutons du bloc, pas ceux du fichier :
+ * UN BOUTON PRINCIPAL. Plusieurs appels à l'action de même poids ne
+ * hiérarchisent plus rien. On compte le bouton du bloc, pas ceux du fichier :
  * la grille des guides voisins n'en a pas, mais rien ne dit qu'elle n'en aura
  * jamais.
  */
-preg_match( '~<aside class="guide-cta".*?</aside>~s', $pied, $bloc_cta );
-check( 'CTA · le bloc porte deux boutons, pas trois',
-	isset( $bloc_cta[0] ) && 2 === substr_count( $bloc_cta[0], 'class="btn ' ),
+preg_match( '~<aside class="guide-cta guide-cta--final".*?</aside>~s', $pied, $bloc_cta );
+check( 'CTA · le bloc porte un seul bouton principal',
+	isset( $bloc_cta[0] ) && 1 === substr_count( $bloc_cta[0], 'class="btn ' ),
 	isset( $bloc_cta[0] ) ? substr_count( $bloc_cta[0], 'class="btn ' ) . ' bouton(s)' : 'bloc introuvable' );
 
 /*
@@ -448,8 +445,8 @@ foreach ( GABARITS as $nom ) {
 }
 
 check( 'Le CTA ne renvoie plus vers /contact/', ! str_contains( $pied, "home_url( '/contact/' )" ) );
-check( 'Le titre du CTA est commun aux dix-huit guides',
-	(bool) preg_match( '~<h2 id="guide-cta-titre">Besoin d’aide pour votre projet~u', $pied )
+check( 'Le titre du CTA est commun à tous les guides',
+	(bool) preg_match( '~<h2 id="guide-cta-titre">Confiez votre dossier d’urbanisme à Urbizen~u', $pied )
 	&& ! str_contains( $pied, "\$cta['titre']" ) );
 check( 'Ce qui varie par catégorie reste l’éditorial, pas les URL',
 	str_contains( $pied, "\$cta['texte']" ) && str_contains( $pied, "\$cta['points']" )

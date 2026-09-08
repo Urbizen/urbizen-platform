@@ -108,6 +108,7 @@ foreach ( $guides as $g ) {
 
 	$id = (int) $resultat;
 	update_post_meta( $id, '_wp_page_template', 'page-guide' );
+	update_post_meta( $id, '_urbizen_guide_formulaire', sanitize_key( $g['formulaire'] ) );
 	wp_set_post_categories( $id, array( (int) $terme->term_id ), false );
 
 	$url_attendue = home_url( '/guides/' . $slug . '/' );
