@@ -163,7 +163,7 @@ foreach ( $guides as $numero => $guide ) {
 	$titre  = lot7_e( $guide['titre'] );
 	$corps  = '';
 
-	$corps .= "<!-- wp:paragraph -->\n<p>" . lot7_e( $guide['extrait'] ) . ' Avant de commander les travaux, il faut qualifier la formalité, vérifier les règles locales et préparer des documents qui décrivent exactement le résultat attendu. Une réponse générale trouvée en ligne ne suffit pas lorsque la parcelle, le bâtiment ou le programme présente une particularité.' . "</p>\n<!-- /wp:paragraph -->\n\n";
+	$corps .= "<!-- wp:paragraph -->\n<p>Pour préparer correctement « $titre », ne partez pas du seul nom commercial de l’ouvrage ou de l’usage envisagé. Il faut qualifier la formalité, vérifier les règles locales et produire des documents qui décrivent exactement le résultat attendu. Une réponse générale trouvée en ligne ne suffit pas lorsque la parcelle, le bâtiment ou le programme présente une particularité.</p>\n<!-- /wp:paragraph -->\n\n";
 	$corps .= "<!-- wp:paragraph {\"className\":\"guide-resultat\"} -->\n<p class=\"guide-resultat\"><strong>Réponse rapide</strong> : " . lot7_e( $guide['reponse'] ) . " La décision finale dépend toujours des caractéristiques complètes et du document d’urbanisme applicable.</p>\n<!-- /wp:paragraph -->\n\n";
 	$corps .= lot7_cta( $guide['formulaire'] );
 
