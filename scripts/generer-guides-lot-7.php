@@ -99,11 +99,11 @@ function lot7_liste( array $elements ): string {
 	return "<!-- wp:list -->\n<ul class=\"wp-block-list\">$items</ul>\n<!-- /wp:list -->\n\n";
 }
 
-function lot7_cta( string $formulaire ): string {
-	$url   = 'pc' === $formulaire ? '/formulaire-permis-de-construire/' : '/formulaire-declaration-prealable/';
+function lot7_cta(): string {
+	$url   = '/#localisation';
 	$titre = 'Urbizen prépare votre dossier complet';
 	$texte = 'Vous nous décrivez votre projet. Urbizen prépare le formulaire, les plans et les pièces graphiques adaptés, puis vous remet un dossier complet prêt à déposer en mairie. L’étude initiale et le devis sont gratuits.';
-	$label = 'Faire préparer mon dossier';
+	$label = 'Étudier mon projet';
 
 	return '<!-- wp:group {"className":"guide-cta guide-cta--inline"} -->' . "\n"
 		. '<div class="wp-block-group guide-cta guide-cta--inline">' . "\n"
@@ -166,7 +166,7 @@ foreach ( $guides as $numero => $guide ) {
 
 	$corps .= "<!-- wp:paragraph -->\n<p>Pour préparer correctement « $titre », ne partez pas du seul nom commercial de l’ouvrage ou de l’usage envisagé. Il faut qualifier la formalité, vérifier les règles locales et produire des documents qui décrivent exactement le résultat attendu. Une réponse générale trouvée en ligne ne suffit pas lorsque la parcelle, le bâtiment ou le programme présente une particularité.</p>\n<!-- /wp:paragraph -->\n\n";
 	$corps .= "<!-- wp:paragraph {\"className\":\"guide-resultat\"} -->\n<p class=\"guide-resultat\"><strong>Réponse rapide</strong> : " . lot7_e( $guide['reponse'] ) . " La décision finale dépend toujours des caractéristiques complètes et du document d’urbanisme applicable.</p>\n<!-- /wp:paragraph -->\n\n";
-	$corps .= lot7_cta( $guide['formulaire'] );
+	$corps .= lot7_cta();
 
 	$corps .= "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Comment qualifier précisément le projet ?</h2>\n<!-- /wp:heading -->\n\n";
 	$corps .= "<!-- wp:paragraph -->\n<p>" . lot7_e( $profil['analyse'] ) . "</p>\n<!-- /wp:paragraph -->\n\n";

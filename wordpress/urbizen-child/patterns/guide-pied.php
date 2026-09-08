@@ -21,22 +21,20 @@
  *
  * DEUX ACTIONS, UN BOUTON, UN SEUL TITRE
  *
- * L'action principale doit être immédiatement compréhensible : Urbizen prépare
- * le dossier. Les Pages du lot 7 mémorisent le type de formulaire à utiliser,
- * afin qu'un sujet permis ne mène jamais au formulaire de déclaration
- * préalable. Les guides plus anciens conservent le parcours de qualification.
+ * L'action principale doit être immédiatement compréhensible : Urbizen étudie
+ * le projet, puis prépare le dossier. Tous les guides mènent d'abord à l'étape
+ * de localisation de l'accueil, où la personne saisit l'adresse du projet.
  *
- *   bouton principal    « Faire préparer mon dossier » → formulaire DP ou PC
- *   repli historique    même libellé                    → /#localisation
- *   lien de texte       « Tarifs et délais »            → /tarifs/
+ *   bouton principal    « Étudier mon projet » → /#localisation
+ *   lien de texte       « Tarifs et délais »   → /tarifs/
  *
  * UN BOUTON, PAS DEUX. Deux actions de même poids diluaient le message et la
  * capture de recette montrait en plus les boutons Gutenberg comme de simples
  * liens. Le tarif reste disponible en lien secondaire.
  *
- * « Démarrer mon projet » NE DOIT PAS REVENIR. Le libellé décrit désormais
- * exactement la prestation — « Faire préparer mon dossier » — et un banc
- * refuse l'ancien libellé dans ce pattern.
+ * « Démarrer mon projet » et « Faire préparer mon dossier » NE DOIVENT PAS
+ * REVENIR. Le site emploie le libellé court « Étudier mon projet » et un banc
+ * refuse les anciennes formulations dans ce pattern.
  *
  * Le titre est commun aux dix-huit guides. Ce qui varie — le texte et les trois
  * points — vient de `urbizen_child_cta_guide()`, par catégorie : c'est ce qui
@@ -62,15 +60,6 @@ defined( 'ABSPATH' ) || exit;
 
 $id_guide = get_the_ID();
 $cta      = urbizen_child_cta_guide( $id_guide );
-$type_formulaire = sanitize_key( (string) get_post_meta( $id_guide, '_urbizen_guide_formulaire', true ) );
-
-if ( 'pc' === $type_formulaire ) {
-	$url_formulaire = home_url( '/formulaire-permis-de-construire/' );
-} elseif ( 'dp' === $type_formulaire ) {
-	$url_formulaire = home_url( '/formulaire-declaration-prealable/' );
-} else {
-	$url_formulaire = home_url( '/#localisation' );
-}
 
 /*
  * Guides voisins : la même catégorie d'abord, le guide courant exclu. Le
@@ -109,7 +98,7 @@ $url_index = $id_index ? get_permalink( $id_index ) : '';
   </ul>
 	<?php endif; ?>
   <div class="guide-cta-actions">
-    <a class="btn btn-primary" href="<?php echo esc_url( $url_formulaire ); ?>">Faire préparer mon dossier</a>
+    <a class="btn btn-primary" href="<?php echo esc_url( home_url( '/#localisation' ) ); ?>">Étudier mon projet</a>
   </div>
   <p class="guide-cta-lien"><a href="<?php echo esc_url( home_url( '/tarifs/' ) ); ?>">Tarifs et délais</a></p>
 </aside>

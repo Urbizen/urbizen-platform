@@ -402,14 +402,13 @@ check( 'Le gabarit de Page appelle le même pied de guide',
 	str_contains( $contenus['page-guide'], '"slug":"urbizen-child/guide-pied"' ),
 	'Articles et Pages doivent rester sur la même ligne éditoriale' );
 
-check( 'CTA · le bouton principal porte « Faire préparer mon dossier »',
-	(bool) preg_match( '~btn-primary[^\n]*>Faire préparer mon dossier<~u', $pied ) );
-check( 'CTA · le formulaire final suit la méta DP ou PC du guide',
-	str_contains( $pied, "'_urbizen_guide_formulaire'" )
-	&& str_contains( $pied, "'/formulaire-declaration-prealable/'" )
-	&& str_contains( $pied, "'/formulaire-permis-de-construire/'" ) );
-check( 'CTA · les anciens guides conservent le parcours de qualification',
-	str_contains( $pied, "'/#localisation'" ) );
+check( 'CTA · le bouton principal porte « Étudier mon projet »',
+	(bool) preg_match( '~btn-primary[^\n]*>Étudier mon projet<~u', $pied ) );
+check( 'CTA · le bouton principal mène à l’étape adresse de l’accueil',
+	(bool) preg_match( '~btn-primary[^\n]*/#localisation[^\n]*>Étudier mon projet<~u', $pied ) );
+check( 'CTA · aucun guide n’est envoyé directement vers un formulaire DP ou permis',
+	! str_contains( $pied, '/formulaire-declaration-prealable/' )
+	&& ! str_contains( $pied, '/formulaire-permis-de-construire/' ) );
 check( 'CTA · le lien de texte porte « Tarifs et délais » et mène à /tarifs/',
 	(bool) preg_match( '~guide-cta-lien[^\n]*/tarifs/[^\n]*>Tarifs et délais<~u', $pied ) );
 
@@ -439,6 +438,8 @@ check( 'CTA · le bloc porte un seul bouton principal',
 $pied_rendu = preg_replace( array( '#/\*.*?\*/#s', '#^\s*//.*$#m' ), '', $pied );
 check( 'Aucun libellé « Démarrer mon projet » dans ce qui est rendu',
 	! str_contains( $pied_rendu, 'Démarrer mon projet' ) );
+check( 'Aucun libellé « Faire préparer mon dossier » dans ce qui est rendu',
+	! str_contains( $pied_rendu, 'Faire préparer mon dossier' ) );
 foreach ( GABARITS as $nom ) {
 	check( "$nom.html : aucun libellé « Démarrer mon projet »",
 		! str_contains( $contenus[ $nom ], 'Démarrer mon projet' ) );

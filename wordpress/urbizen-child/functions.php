@@ -1519,10 +1519,10 @@ function urbizen_child_categorie_guide( $id ) {
  *
  * CE QUE CETTE TABLE NE PORTE PLUS
  *
- * Ni titre, ni destination. Le titre est commun à tous les guides et la
- * destination vient de la méta du guide, lue dans `guide-pied.php`. Une table
- * éditoriale qui porte des URL finit par en porter une de travers ; celle-ci ne
- * porte donc que le texte et les points propres à chaque catégorie.
+ * Ni titre, ni destination. Le titre est commun à tous les guides et le bouton
+ * mène toujours à l'étape de localisation de l'accueil. Une table éditoriale
+ * qui porte des URL finit par en porter une de travers ; celle-ci ne porte donc
+ * que le texte et les points propres à chaque catégorie.
  *
  * CE QU'ELLE PORTE
  *
